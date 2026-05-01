@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteReady — Your Smart Election Guide</title>
+    <meta name="description" content="AI-powered Election Guide Assistant. Get personalized step-by-step voting guidance, find polling stations, check eligibility, and become a confident voter.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="ph-fill ph-check-circle"></i>
+                <span>VoteReady</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#journey">Journey</a>
+                <a href="#decision-engine">Check Eligibility</a>
+                <a href="#polling">Find Booth</a>
+                <a href="#faq">FAQ</a>
+                <a href="#checklist">Checklist</a>
+            </div>
+            <div class="nav-actions">
+                <select id="lang-selector" title="Language">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="mr">मराठी</option>
+                </select>
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+                    <i class="ph ph-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🇮🇳 Your Vote, Your Voice</div>
+            <h1>Your Smart <span class="gradient-text">Election Guide</span></h1>
+            <p class="hero-subtitle">Navigate the entire election process — from registration to results — with personalized, step-by-step AI guidance.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="950">0</span><span class="stat-suffix">M+</span>
+                    <span class="stat-label">Eligible Voters</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="543">0</span>
+                    <span class="stat-label">Constituencies</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="28">0</span>
+                    <span class="stat-label">States & UTs</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#decision-engine" class="btn btn-primary btn-lg">
+                    <i class="ph ph-rocket-launch"></i> Check My Readiness
+                </a>
+                <a href="#journey" class="btn btn-outline btn-lg">
+                    <i class="ph ph-path"></i> View Journey
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Readiness Score Banner -->
+    <section id="readiness-banner" class="readiness-banner hidden">
+        <div class="container">
+            <div class="readiness-content">
+                <div class="readiness-ring">
+                    <svg viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                        <circle cx="60" cy="60" r="52" class="ring-fill" id="readiness-ring-fill"/>
+                    </svg>
+                    <span class="readiness-percent" id="readiness-percent">0%</span>
+                </div>
+                <div class="readiness-info">
+                    <h3>Your Election Readiness</h3>
+                    <p id="readiness-message">Complete the eligibility check to see your score.</p>
+                    <div class="readiness-badges" id="readiness-badges"></div>
+                </div>
+                <button class="btn btn-primary" id="readiness-next-btn" style="display:none;">
+                    <i class="ph ph-arrow-right"></i> Next Step
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section id="journey">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your <span class="gradient-text">Voting Journey</span></h2>
+                <p>Follow these steps to become a confident, ready voter.</p>
+            </div>
+            <div class="timeline" id="timeline">
+                <div class="timeline-track">
+                    <div class="timeline-progress" id="timeline-progress"></div>
+                </div>
+                <div class="timeline-step active" data-step="1">
+                    <div class="step-icon"><i class="ph-fill ph-identification-card"></i></div>
+                    <div class="step-content">
+                        <h3>Eligibility Check</h3>
+                        <p>Verify your age, citizenship & constituency.</p>
+                    </div>
+                    <span class="step-status"><i class="ph-fill ph-check-circle"></i></span>
+                </div>
+                <div class="timeline-step" data-step="2">
+                    <div class="step-icon"><i class="ph-fill ph-clipboard-text"></i></div>
+                    <div class="step-content">
+                        <h3>Voter Registration</h3>
+                        <p>Register online or at your nearest ERO office.</p>
+                    </div>
+                    <span class="step-status"><i class="ph ph-circle"></i></span>
+                </div>
+                <div class="timeline-step" data-step="3">
+                    <div class="step-icon"><i class="ph-fill ph-file-search"></i></div>
+                    <div class="step-content">
+                        <h3>Document Verification</h3>
+                        <p>Ensure your Voter ID / Aadhaar is valid.</p>
+                    </div>
+                    <span class="step-status"><i class="ph ph-circle"></i></span>
+                </div>
+                <div class="timeline-step" data-step="4">
+                    <div class="step-icon"><i class="ph-fill ph-map-pin"></i></div>
+                    <div class="step-content">
+                        <h3>Find Polling Booth</h3>
+                        <p>Locate your assigned polling station.</p>
+                    </div>
+                    <span class="step-status"><i class="ph ph-circle"></i></span>
+                </div>
+                <div class="timeline-step" data-step="5">
+                    <div class="step-icon"><i class="ph-fill ph-check-square"></i></div>
+                    <div class="step-content">
+                        <h3>Cast Your Vote</h3>
+                        <p>Vote on election day using the EVM.</p>
+                    </div>
+                    <span class="step-status"><i class="ph ph-circle"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Decision Engine -->
+    <section id="decision-engine">
+        <div class="container">
+            <div class="section-header">
+                <h2>AI <span class="gradient-text">Eligibility Engine</span></h2>
+                <p>Answer a few questions and we'll create your personalized election path.</p>
+            </div>
+            <div class="engine-card" id="engine-card">
+                <div class="engine-progress">
+                    <div class="engine-progress-bar" id="engine-progress-bar"></div>
+                    <span id="engine-step-label">Question 1 of 4</span>
+                </div>
+                <div class="engine-questions" id="engine-questions">
+                    <!-- Step 1: Age -->
+                    <div class="engine-q active" data-q="1">
+                        <div class="q-icon"><i class="ph-fill ph-calendar"></i></div>
+                        <h3>What is your age?</h3>
+                        <div class="q-options">
+                            <button class="q-option" data-value="under18" data-key="age">Under 18</button>
+                            <button class="q-option" data-value="18-25" data-key="age">18 – 25</button>
+                            <button class="q-option" data-value="26-60" data-key="age">26 – 60</button>
+                            <button class="q-option" data-value="60+" data-key="age">60+</button>
+                        </div>
+                    </div>
+                    <!-- Step 2: Citizenship -->
+                    <div class="engine-q" data-q="2">
+                        <div class="q-icon"><i class="ph-fill ph-flag"></i></div>
+                        <h3>Are you an Indian citizen?</h3>
+                        <div class="q-options">
+                            <button class="q-option" data-value="yes" data-key="citizen">Yes</button>
+                            <button class="q-option" data-value="no" data-key="citizen">No</button>
+                        </div>
+                    </div>
+                    <!-- Step 3: Registration -->
+                    <div class="engine-q" data-q="3">
+                        <div class="q-icon"><i class="ph-fill ph-clipboard-text"></i></div>
+                        <h3>Are you registered as a voter?</h3>
+                        <div class="q-options">
+                            <button class="q-option" data-value="yes" data-key="registered">Yes</button>
+                            <button class="q-option" data-value="no" data-key="registered">No</button>
+                            <button class="q-option" data-value="unsure" data-key="registered">Not Sure</button>
+                        </div>
+                    </div>
+                    <!-- Step 4: Voter ID -->
+                    <div class="engine-q" data-q="4">
+                        <div class="q-icon"><i class="ph-fill ph-identification-badge"></i></div>
+                        <h3>Do you have a valid Voter ID (EPIC)?</h3>
+                        <div class="q-options">
+                            <button class="q-option" data-value="yes" data-key="voterID">Yes, I have it</button>
+                            <button class="q-option" data-value="lost" data-key="voterID">Lost / Damaged</button>
+                            <button class="q-option" data-value="no" data-key="voterID">No</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Result -->
+                <div class="engine-result hidden" id="engine-result">
+                    <div class="result-icon" id="result-icon"></div>
+                    <h3 id="result-title"></h3>
+                    <div id="result-steps"></div>
+                    <button class="btn btn-primary" id="restart-engine"><i class="ph ph-arrow-counter-clockwise"></i> Start Over</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Polling Booth Finder -->
+    <section id="polling">
+        <div class="container">
+            <div class="section-header">
+                <h2>Find Your <span class="gradient-text">Polling Booth</span></h2>
+                <p>Enter your location or use GPS to find the nearest polling station.</p>
+            </div>
+            <div class="polling-card">
+                <div class="polling-search">
+                    <div class="search-input-wrap">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="location-input" placeholder="Enter your area, pincode, or city...">
+                    </div>
+                    <button class="btn btn-primary" id="search-booth-btn"><i class="ph ph-map-pin"></i> Search</button>
+                    <button class="btn btn-outline" id="gps-btn" title="Use my location"><i class="ph ph-crosshair"></i></button>
+                </div>
+                <div class="polling-results hidden" id="polling-results">
+                    <!-- Booth cards injected dynamically by JS -->
+                </div>
+                <div class="polling-map" id="polling-map">
+                    <div class="map-placeholder" id="map-placeholder">
+                        <i class="ph-fill ph-map-trifold"></i>
+                        <p>Search a location to view the map</p>
+                    </div>
+                    <iframe id="map-iframe" class="map-iframe hidden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+                <p>Quick answers to common election queries.</p>
+            </div>
+            <div class="faq-list" id="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question"><span>What documents do I need to vote?</span><i class="ph ph-caret-down"></i></button>
+                    <div class="faq-answer"><p>You need any one of these: Voter ID (EPIC), Aadhaar Card, Passport, Driving License, PAN Card, or any government-issued photo ID. Carry at least one original document on voting day.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>How do I register as a new voter?</span><i class="ph ph-caret-down"></i></button>
+                    <div class="faq-answer"><p>Visit the National Voter Service Portal (nvsp.in) and fill out <strong>Form 6</strong>. You can also register at your nearest Electoral Registration Officer (ERO) office. You'll need proof of age and address.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>What if I lost my Voter ID?</span><i class="ph ph-caret-down"></i></button>
+                    <div class="faq-answer"><p><strong>Step 1:</strong> File an FIR at your local police station.<br><strong>Step 2:</strong> Apply for a duplicate on nvsp.in using <strong>Form 002</strong>.<br><strong>Step 3:</strong> Submit the FIR copy along with a passport-size photo.<br>You can still vote using other valid IDs while waiting for the replacement.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Can I vote if I've moved to a new city?</span><i class="ph ph-caret-down"></i></button>
+                    <div class="faq-answer"><p>Yes, but you need to update your voter registration to your new address. Apply for transfer using <strong>Form 6A</strong> on nvsp.in or visit the local ERO. Until transferred, you can only vote at your originally registered constituency.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>What is NOTA and how does it work?</span><i class="ph ph-caret-down"></i></button>
+                    <div class="faq-answer"><p>NOTA stands for "None of the Above." It's the last option on the EVM. If you don't want to vote for any candidate, you can select NOTA. It counts as a valid vote but does not affect election results. Even if NOTA gets the most votes, the candidate with the highest regular votes wins.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>What are the different types of elections in India?</span><i class="ph ph-caret-down"></i></button>
+                    <div class="faq-answer"><p><strong>General Elections (Lok Sabha):</strong> Held every 5 years to elect MPs to Parliament.<br><strong>State Elections (Vidhan Sabha):</strong> Held every 5 years for state legislature members.<br><strong>Local Body Elections:</strong> Municipal corporations, Panchayat, and Nagar Palika elections.<br><strong>By-Elections:</strong> Held when a seat becomes vacant mid-term.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voter Checklist / Kit -->
+    <section id="checklist">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your <span class="gradient-text">Voter Kit</span></h2>
+                <p>Track your preparation and download your personalized checklist.</p>
+            </div>
+            <div class="checklist-card">
+                <div class="checklist-items" id="checklist-items">
+                    <label class="check-item"><input type="checkbox" data-check="age"><span class="custom-check"></span> I am 18 years or older</label>
+                    <label class="check-item"><input type="checkbox" data-check="citizen"><span class="custom-check"></span> I am an Indian citizen</label>
+                    <label class="check-item"><input type="checkbox" data-check="registered"><span class="custom-check"></span> I am registered on the electoral roll</label>
+                    <label class="check-item"><input type="checkbox" data-check="voterid"><span class="custom-check"></span> I have my Voter ID / valid photo ID</label>
+                    <label class="check-item"><input type="checkbox" data-check="booth"><span class="custom-check"></span> I know my polling booth location</label>
+                    <label class="check-item"><input type="checkbox" data-check="date"><span class="custom-check"></span> I know my election date</label>
+                </div>
+                <div class="checklist-progress">
+                    <div class="checklist-bar"><div class="checklist-fill" id="checklist-fill"></div></div>
+                    <span id="checklist-percent">0% Ready</span>
+                </div>
+                <div class="checklist-actions">
+                    <button class="btn btn-primary" id="download-checklist"><i class="ph ph-download-simple"></i> Download Checklist</button>
+                    <button class="btn btn-outline" id="set-reminder-btn"><i class="ph ph-bell-ringing"></i> Set Voting Reminder</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Dashboard -->
+    <section id="privacy">
+        <div class="container">
+            <div class="privacy-card">
+                <div class="privacy-icon"><i class="ph-fill ph-shield-check"></i></div>
+                <div class="privacy-info">
+                    <h3>Your Privacy Matters</h3>
+                    <p>All data is stored locally in your browser. We never collect, share, or transmit personal information. You're in full control.</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="clear-data-btn"><i class="ph ph-trash"></i> Clear My Data</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="ph-fill ph-check-circle"></i>
+                    <span>VoteReady</span>
+                    <p>Empowering every citizen to vote with confidence.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://www.eci.gov.in" target="_blank" rel="noopener">Election Commission of India</a>
+                    <a href="https://nvsp.in" target="_blank" rel="noopener">NVSP Portal</a>
+                    <a href="https://voters.eci.gov.in" target="_blank" rel="noopener">Voter Helpline</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 VoteReady. For educational purposes. Not affiliated with any political party.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Assistant Floating Button -->
+    <button class="chat-fab" id="chat-fab" aria-label="Open Election Assistant">
+        <i class="ph-fill ph-chats-circle"></i>
+    </button>
+
+    <!-- Chat Assistant Panel -->
+    <div class="chat-panel hidden" id="chat-panel">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar"><i class="ph-fill ph-robot"></i></div>
+                <div>
+                    <h4>Votexa</h4>
+                    <span class="chat-status">Online</span>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <button id="voice-btn" class="icon-btn" title="Voice Input"><i class="ph ph-microphone"></i></button>
+                <button id="speaker-toggle" class="icon-btn" title="Toggle Voice Reply"><i class="ph-fill ph-speaker-high"></i></button>
+                <button id="chat-close" class="icon-btn" title="Close"><i class="ph ph-x"></i></button>
+            </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-msg bot">
+                <div class="msg-avatar"><i class="ph-fill ph-robot"></i></div>
+                <div class="msg-bubble">
+                    <p>👋 Hello! I'm Votexa, your Election Guide Assistant.</p>
+                    <p>Are you a <strong>first-time voter</strong> or do you want <strong>detailed election guidance</strong>?</p>
+                    <div class="quick-replies">
+                        <button class="quick-reply" data-msg="I'm a first-time voter">First-time Voter</button>
+                        <button class="quick-reply" data-msg="I want detailed guidance">Detailed Guidance</button>
+                        <button class="quick-reply" data-msg="I lost my voter ID">Lost Voter ID</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask anything about elections...">
+            <button id="chat-send" class="icon-btn" title="Send"><i class="ph-fill ph-paper-plane-tilt"></i></button>
+        </div>
+    </div>
+
+    <!-- Reminder Modal -->
+    <div class="modal-overlay hidden" id="reminder-modal">
+        <div class="modal">
+            <button class="modal-close" id="modal-close"><i class="ph ph-x"></i></button>
+            <div class="modal-icon"><i class="ph-fill ph-bell-ringing"></i></div>
+            <h3>Set Voting Reminder</h3>
+            <div class="modal-form">
+                <label>Election Date
+                    <input type="date" id="reminder-date">
+                </label>
+                <label>Reminder Note
+                    <input type="text" id="reminder-note" placeholder="e.g., General Election 2026" value="Election Day - Don't forget to vote!">
+                </label>
+                <button class="btn btn-primary" id="save-reminder"><i class="ph ph-calendar-plus"></i> Save to Calendar (.ics)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
